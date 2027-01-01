@@ -1,0 +1,57 @@
+Stichtag 2027-01-01 | Raster 648 x 880
+lade hyras_de/precipitation/pr_hyras_1_2026_v6-1_de.nc
+keine Datei für pr 2027
+Niederschlag bis 2026-12-31 | Tage mit Gewicht: 17 | fehlend: []
+  wirksamer Niederschlag mm: Mittel 29.2, Max 257.5
+lade hyras_de/air_temperature_mean/tas_hyras_1_2026_v6-1_de.nc
+Temperatur fehlgeschlagen: [Errno -101] NetCDF: HDF error: 'out/_tmp/tas_hyras_1_2026_v6-1_de.nc'
+Traceback (most recent call last):
+  File "/home/runner/work/PilzApp/PilzApp/src/tools/heat_daily.py", line 161, in main
+    ta, tinfo = collect(lambda y: 'hyras_de/air_temperature_mean/', lambda y: rf'tas_hyras_1_{y}_v[\d\-]+_de\.nc', 'tas')
+                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/PilzApp/PilzApp/src/tools/heat_daily.py", line 127, in collect
+    v, i = read_days(p, var, set(days)); vals.update(v)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/PilzApp/PilzApp/src/tools/heat_daily.py", line 61, in read_days
+    d = nc.Dataset(path); v = d.variables[var]; t = d.variables['time']
+  File "src/netCDF4/_netCDF4.pyx", line 2603, in netCDF4._netCDF4.Dataset.__init__
+  File "src/netCDF4/_netCDF4.pyx", line 2240, in netCDF4._netCDF4._ensure_nc_success
+OSError: [Errno -101] NetCDF: HDF error: 'out/_tmp/tas_hyras_1_2026_v6-1_de.nc'
+
+Verzeichnis nicht lesbar: hyras_de/air_temperature_min/ [Errno 104] Connection reset by peer
+keine Datei für tasmin 2026
+keine Datei für tasmin 2027
+Frost fehlgeschlagen: keine Tiefsttemperaturen im Zeitraum
+Traceback (most recent call last):
+  File "/home/runner/work/PilzApp/PilzApp/src/tools/heat_daily.py", line 190, in main
+    if seas is None: raise RuntimeError('keine Tiefsttemperaturen im Zeitraum')
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: keine Tiefsttemperaturen im Zeitraum
+
+lade soil_moisture/grass/2026/grids_germany_daily_soil_moisture_grass_2026_0-30_v1.nc
+Bodenfeuchte fehlgeschlagen: The read operation timed out
+Traceback (most recent call last):
+  File "/home/runner/work/PilzApp/PilzApp/src/tools/heat_daily.py", line 208, in main
+    sm, sinfo = collect(lambda y: f'soil_moisture/grass/{y}/', lambda y: rf'grids_germany_daily_soil_moisture_grass_{y}_0-30_v[\d.]+\.nc', 'paws')
+                ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/PilzApp/PilzApp/src/tools/heat_daily.py", line 125, in collect
+    p = find_file(subdir_fn(y), pattern_fn(y), A.local, tmp)
+  File "/home/runner/work/PilzApp/PilzApp/src/tools/heat_daily.py", line 54, in find_file
+    log('lade', subdir + names[-1]); http(BASE + subdir + names[-1], dest)
+                                     ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/PilzApp/PilzApp/src/tools/heat_daily.py", line 36, in http
+    b = r.read(1 << 20)
+  File "/usr/lib/python3.14/http/client.py", line 484, in read
+    s = self.fp.read(amt)
+  File "/usr/lib/python3.14/socket.py", line 725, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+fertig: 266 KB
